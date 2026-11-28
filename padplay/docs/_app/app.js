@@ -203,6 +203,9 @@ function wireTabs() {
 }
 
 // --- panel: get started ---
+// An item with "links" ([text, url] pairs) turns the same text inside it into links (the stores of the phone app)
+const linked = d => (d && d.links || []).reduce((h, [text, url]) => h.replace(esc(text), `<a href="${esc(url)}">${esc(text)}</a>`), esc(t(d)));
+
 function panelStart() {
   const need = START[0], rest = START.slice(1);
   return `<div class="page">
@@ -217,7 +220,7 @@ function panelStart() {
       ${s.fix ? `<p class="alt"><a href="${href("fix/" + s.fix)}">${u("ifnot")}</a></p>` : ""}
       </div></div></li>`).join("")}</ol></div>
     <aside class="aside">
-      <div><h4>${u("needTitle")}</h4><ul>${need.do.map(d => `<li>${esc(t(d))}</li>`).join("")}</ul></div>
+      <div><h4>${u("needTitle")}</h4><ul>${need.do.map(d => `<li>${linked(d)}</li>`).join("")}</ul></div>
       <div><h4>${u("next")}</h4><ul>${REC.items.map(r => `<li><a href="${href("recipe/" + r.id)}">${esc(t(r.title))}</a></li>`).join("")}</ul></div>
     </aside>
   </div>`;
