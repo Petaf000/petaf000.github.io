@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PadPlayScreenPointer — API リファレンス | PadPlay</title>
-<meta name="description" content="1 人分の「画面の上の点」と「押しているか」から、uGUI のふつうのポインターのイベント(Enter・Exit・Down・Up・Click・ドラッグ)を出します。スマホの指以外で UI を押すとき、たとえば Gyro Pointer のカーソルに使います。部品ではなく C# のクラスで、自分では何も描かず、入力も読みません。メインスレッドだけで使います。">
+<meta name="description" content="1 人分の「画面の上の点」と「押しているか」から、uGUI のふつうのポインターのイベント(Enter・Exit・Down・Up・Click・ドラッグ)を出します。スマホの指以外で UI を押すとき、たとえば Gyro Pointer のカーソルに使います。コンポーネントではなく C# のクラスで、自分では何も描かず、入力も読みません。メインスレッドだけで使います。">
 <link rel="canonical" href="https://petaf.dev/padplay/docs/ja/api/">
 <link rel="alternate" hreflang="en" href="https://petaf.dev/padplay/docs/api/PadPlayScreenPointer/">
 <link rel="alternate" hreflang="ja" href="https://petaf.dev/padplay/docs/ja/api/PadPlayScreenPointer/">
 <meta name="theme-color" content="#f7f4ee">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/padplay/docs/_app/style.css?v=9bf884f315">
+<link rel="stylesheet" href="/padplay/docs/_app/style.css?v=51b92e97e4">
 <style>.js #main > .fb { display: none; }</style>
 <script>document.documentElement.classList.add("js");</script>
 
@@ -24,14 +24,14 @@
     <button class="langbtn" id="langbtn" type="button"></button>
   </div>
 </header>
-<main id="main"><div class="fb"><h1>API リファレンス</h1><p>PadPlay のすべての型・メンバー・設定項目をこのページにまとめています。名前や意味で絞り込めます。</p><h2>PadPlayScreenPointer</h2><p>1 人分の「画面の上の点」と「押しているか」から、uGUI のふつうのポインターのイベント(Enter・Exit・Down・Up・Click・ドラッグ)を出します。スマホの指以外で UI を押すとき、たとえば Gyro Pointer のカーソルに使います。部品ではなく C# のクラスで、自分では何も描かず、入力も読みません。メインスレッドだけで使います。</p><ul><li><a href="/padplay/docs/ja/api/PadPlayScreenPointer/Process/"><code>Process</code></a> — 1 フレームに 1 回呼びます。</li><li><a href="/padplay/docs/ja/api/PadPlayScreenPointer/Cancel/"><code>Cancel</code></a> — クリックにせずに押す操作を終え、ホバーを外します。自分の部品を無効にするときや、プレイヤーが抜けたときに呼びます。</li><li><a href="/padplay/docs/ja/api/PadPlayScreenPointer/OverClickable/"><code>OverClickable</code></a> — OverClickable は点の下にクリックを受けるものがあるか、Hovered は点の下のオブジェクト、IsPressed は押しているかどうかです。カーソルの見た目を変えるのに使います。</li><li><a href="/padplay/docs/ja/api/PadPlayScreenPointer/Data/"><code>Data</code></a> — 送っているイベントのデータです。最初の Process の前は null です。</li><li><a href="/padplay/docs/ja/api/PadPlayScreenPointer/GetPointerId/"><code>GetPointerId</code></a> — プレイヤーごとの pointerId です。マウスやスマホの指とは重ならないので、何人かとマウスが同時に別のボタンを押せます。イベントの FingerId はいつも -1 です。</li></ul></div></main>
+<main id="main"><div class="fb"><h1>API リファレンス</h1><p>PadPlay のすべての型・メンバー・設定項目をこのページにまとめています。名前や意味で絞り込めます。</p><h2>PadPlayScreenPointer</h2><p>1 人分の「画面の上の点」と「押しているか」から、uGUI のふつうのポインターのイベント(Enter・Exit・Down・Up・Click・ドラッグ)を出します。スマホの指以外で UI を押すとき、たとえば Gyro Pointer のカーソルに使います。コンポーネントではなく C# のクラスで、自分では何も描かず、入力も読みません。メインスレッドだけで使います。</p><ul><li><a href="/padplay/docs/ja/api/PadPlayScreenPointer/Process/"><code>Process</code></a> — 1 フレームに 1 回呼びます。</li><li><a href="/padplay/docs/ja/api/PadPlayScreenPointer/Cancel/"><code>Cancel</code></a> — クリックにせずに押す操作を終え、ホバーを外します。自分のコンポーネントを無効にするときや、プレイヤーが抜けたときに呼びます。</li><li><a href="/padplay/docs/ja/api/PadPlayScreenPointer/OverClickable/"><code>OverClickable</code></a> — OverClickable は点の下にクリックを受けるものがあるか、Hovered は点の下のオブジェクト、IsPressed は押しているかどうかです。カーソルの見た目を変えるのに使います。</li><li><a href="/padplay/docs/ja/api/PadPlayScreenPointer/Data/"><code>Data</code></a> — 送っているイベントのデータです。最初の Process の前は null です。</li><li><a href="/padplay/docs/ja/api/PadPlayScreenPointer/GetPointerId/"><code>GetPointerId</code></a> — プレイヤーごとの pointerId です。マウスやスマホの指とは重ならないので、何人かとマウスが同時に別のボタンを押せます。イベントの FingerId はいつも -1 です。</li></ul></div></main>
 <footer class="foot" id="foot"></footer>
 <div class="sov" id="sov" role="dialog" aria-modal="true">
   <div class="sbox"><input id="sin" type="search" autocomplete="off" spellcheck="false"><div class="sres" id="sres"></div><div class="sfoot" id="sfoot"></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="/padplay/docs/_app/data.js?v=e2d922ac9e"></script>
-<script src="/padplay/docs/_app/app.js?v=e9d5eb01f1"></script>
+<script src="/padplay/docs/_app/data.js?v=de3ce2e049"></script>
+<script src="/padplay/docs/_app/app.js?v=3c45c3c5e8"></script>
 <script src="/assets/video.js?v=369aaae253"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1e9d59d34ffb440f8ffabe7e8b5b50a1"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

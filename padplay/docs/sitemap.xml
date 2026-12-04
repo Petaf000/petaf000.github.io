@@ -9,6 +9,7 @@
   <url><loc>https://petaf.dev/padplay/docs/recipe/point/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/recipe/peek/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/recipe/two/</loc></url>
+  <url><loc>https://petaf.dev/padplay/docs/recipe/sound/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/recipe/pause/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/connect/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/connect/rejected/</loc></url>
@@ -16,6 +17,7 @@
   <url><loc>https://petaf.dev/padplay/docs/fix/connect/failed/none/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/video/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/input/</loc></url>
+  <url><loc>https://petaf.dev/padplay/docs/fix/sound/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/recenter/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/lag/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/console/</loc></url>
@@ -43,6 +45,9 @@
   <url><loc>https://petaf.dev/padplay/docs/fix/input/buttons/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/input/gyro/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/input/haptics/</loc></url>
+  <url><loc>https://petaf.dev/padplay/docs/fix/sound/none/</loc></url>
+  <url><loc>https://petaf.dev/padplay/docs/fix/sound/phone/</loc></url>
+  <url><loc>https://petaf.dev/padplay/docs/fix/sound/late/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/console/nohost/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/console/inputsystem/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/fix/report/editor/</loc></url>
@@ -60,6 +65,7 @@
   <url><loc>https://petaf.dev/padplay/docs/ja/recipe/point/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/recipe/peek/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/recipe/two/</loc></url>
+  <url><loc>https://petaf.dev/padplay/docs/ja/recipe/sound/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/recipe/pause/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/connect/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/connect/rejected/</loc></url>
@@ -67,6 +73,7 @@
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/connect/failed/none/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/video/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/input/</loc></url>
+  <url><loc>https://petaf.dev/padplay/docs/ja/fix/sound/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/recenter/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/lag/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/console/</loc></url>
@@ -94,6 +101,9 @@
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/input/buttons/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/input/gyro/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/input/haptics/</loc></url>
+  <url><loc>https://petaf.dev/padplay/docs/ja/fix/sound/none/</loc></url>
+  <url><loc>https://petaf.dev/padplay/docs/ja/fix/sound/phone/</loc></url>
+  <url><loc>https://petaf.dev/padplay/docs/ja/fix/sound/late/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/console/nohost/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/console/inputsystem/</loc></url>
   <url><loc>https://petaf.dev/padplay/docs/ja/fix/report/editor/</loc></url>

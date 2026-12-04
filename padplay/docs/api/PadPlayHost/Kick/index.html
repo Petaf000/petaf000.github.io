@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>host.Kick — API reference | PadPlay</title>
-<meta name="description" content="Removes the phone without holding its slot (PlayerLeft and PlayerRemoved with Bye follow).">
+<meta name="description" content="Removes the phone without holding its slot (PlayerLeft and PlayerRemoved with Bye follow). On a Reconnecting player, stops waiting for that phone and frees the slot at once (only PlayerRemoved with Bye comes). If the phone comes back later, it joins as a new player.">
 <link rel="canonical" href="https://petaf.dev/padplay/docs/api/">
 <link rel="alternate" hreflang="en" href="https://petaf.dev/padplay/docs/api/PadPlayHost/Kick/">
 <link rel="alternate" hreflang="ja" href="https://petaf.dev/padplay/docs/ja/api/PadPlayHost/Kick/">
 <meta name="theme-color" content="#f7f4ee">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/padplay/docs/_app/style.css?v=9bf884f315">
+<link rel="stylesheet" href="/padplay/docs/_app/style.css?v=51b92e97e4">
 <style>.js #main > .fb { display: none; }</style>
 <script>document.documentElement.classList.add("js");</script>
 
@@ -24,14 +24,14 @@
     <button class="langbtn" id="langbtn" type="button"></button>
   </div>
 </header>
-<main id="main"><div class="fb"><h1>API reference</h1><p>Every PadPlay type, member and setting on one page. Filter by name or meaning.</p><h2><a href="/padplay/docs/api/PadPlayHost/">PadPlayHost</a></h2><h3><code>Kick</code></h3><p>Removes the phone without holding its slot (PlayerLeft and PlayerRemoved with Bye follow).</p><pre>bool Kick(int playerSlot)</pre></div></main>
+<main id="main"><div class="fb"><h1>API reference</h1><p>Every PadPlay type, member and setting on one page. Filter by name or meaning.</p><h2><a href="/padplay/docs/api/PadPlayHost/">PadPlayHost</a></h2><h3><code>Kick</code></h3><p>Removes the phone without holding its slot (PlayerLeft and PlayerRemoved with Bye follow). On a Reconnecting player, stops waiting for that phone and frees the slot at once (only PlayerRemoved with Bye comes). If the phone comes back later, it joins as a new player.</p><pre>bool Kick(int playerSlot)</pre></div></main>
 <footer class="foot" id="foot"></footer>
 <div class="sov" id="sov" role="dialog" aria-modal="true">
   <div class="sbox"><input id="sin" type="search" autocomplete="off" spellcheck="false"><div class="sres" id="sres"></div><div class="sfoot" id="sfoot"></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="/padplay/docs/_app/data.js?v=e2d922ac9e"></script>
-<script src="/padplay/docs/_app/app.js?v=e9d5eb01f1"></script>
+<script src="/padplay/docs/_app/data.js?v=de3ce2e049"></script>
+<script src="/padplay/docs/_app/app.js?v=3c45c3c5e8"></script>
 <script src="/assets/video.js?v=369aaae253"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1e9d59d34ffb440f8ffabe7e8b5b50a1"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

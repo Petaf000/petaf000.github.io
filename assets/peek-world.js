@@ -240,11 +240,11 @@
   // 置き場所は「ページの面の上の点」と奥行きで決める: 目を (0, 0, EYE_UNITS) に置いた時に、ページの面のその点の向こうに見える所。
   // こうすると、窓をどこへ動かしても何かが見える
   function behind(px, py, z) { var k = (EYE_UNITS - z) / EYE_UNITS; return [px * k, py * k, z]; }
-  var ISLAND = [-0.25, 0.12, -15];    // 見本の島の草の面の真ん中(ページの面の上の点と奥行き)。TV の画面の真ん中より少し左
-  var ISLAND_TIP = 0.3;               // 見本の島を見る人の方へ傾ける(上の草の面が見えるように)
+  var ISLAND = [-0.25, 0.12, -15];    // サンプルの島の草の面の真ん中(ページの面の上の点と奥行き)。TV の画面の真ん中より少し左
+  var ISLAND_TIP = 0.3;               // サンプルの島を見る人の方へ傾ける(上の草の面が見えるように)
 
   function buildWorld() {
-    // 見本の浮き島: 家・灯台・木・池・滝・灰色の箱。TV の画面に大きく入る所に置く
+    // サンプルの浮き島: 家・灯台・木・池・滝・灰色の箱。TV の画面に大きく入る所に置く
     var c = behind(ISLAND[0], ISLAND[1], ISLAND[2]);
     var M = chain(T(c[0], c[1], c[2]), RX(ISLAND_TIP), RY(-0.35));
     island(M, 3.2, 0.1);
@@ -273,11 +273,11 @@
         var z = -(5 + R() * 16), keep = R(), kind = R(), turn = R() * 6, seed = R();
         if (keep < 0.22) continue;
         var ex = (px - ISLAND[0]) / 2.1, ey = (py - ISLAND[1] + 0.3) / 1.8;
-        if (ex * ex + ey * ey < 1) continue;   // 見本の島の前とまわりは空ける
+        if (ex * ex + ey * ey < 1) continue;   // サンプルの島の前とまわりは空ける
         var p = behind(px, py, z), k = (EYE_UNITS - z) / EYE_UNITS;
         islet(p, (0.3 + seed * 0.45) * k, kind, turn);
       }
-    // TV の画面の中の、見本の島の横の小さな島
+    // TV の画面の中の、サンプルの島の横の小さな島
     // と、スマホの元の場所の奥の小さな家の島
     [[1.85, 0.1, -10, 0.32, 0.6], [2.05, -0.75, -12, 0.3, 0.2], [-2.15, 0.35, -13, 0.36, 0.1], [1.75, -1.95, -8, 0.42, 0.95]].forEach(function (s) {
       var k = (EYE_UNITS - s[2]) / EYE_UNITS;

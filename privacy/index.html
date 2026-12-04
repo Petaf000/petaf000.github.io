@@ -38,11 +38,11 @@
   <h1>PadPlay Privacy Policy</h1>
 <ul>
   <li>Published: 2026-10-10</li>
-  <li>Last updated: 2026-11-05 (added "Report a problem")</li>
-  <li>Provided by: Petaf (ぺタフ)</li>
+  <li>Last updated: 2026-12-04 (added the last game you connected to, section 4)</li>
+  <li>Provided by: Petaf (ペタフ)</li>
   <li>Contact: <a class="mail" href="mailto:petaf570@gmail.com">petaf570@gmail.com</a></li>
 </ul>
-<p>This privacy policy explains what information the smartphone and tablet app "PadPlay" (the "App") handles and how. The App connects to PC games that support PadPlay and turns your phone into a controller with a second screen.</p>
+<p>This privacy policy explains what information the smartphone and tablet app "PadPlay" (the "App") handles and how. The App connects to PC games that support PadPlay and turns your phone into a controller with a second screen. What we receive when PadPlay SDK buyers request the App's source code on its request page is not covered by this policy; it is described in "<a href="https://petaf.dev/padplay/app-source/#privacy">What happens to what you send</a>" on that page.</p>
 <h2 id="s1">1. Summary</h2>
 <ul>
   <li>The App has <strong>no accounts</strong>. It does not collect your name, email address, phone number, location, contacts or photos.</li>
@@ -64,6 +64,7 @@
   <tr><td data-label="Feature / permission">Network (local network)</td><td data-label="What for">To connect directly to the game PC on the same Wi-Fi / local network (PadPlay Link, a dedicated UDP protocol). On iPhone, the App asks for "Local Network" access the first time you connect.</td><td data-label="Stored or sent">Section 3</td></tr>
   <tr><td data-label="Feature / permission">Wi-Fi low-latency mode (Android)</td><td data-label="What for">Only while you play (while the pad screen is open), to reduce delay. Released when you leave.</td><td data-label="Stored or sent">—</td></tr>
   <tr><td data-label="Feature / permission">Vibration</td><td data-label="What for">Signals from the game, feedback when you press a button, and in the input test and the mini game.</td><td data-label="Stored or sent">—</td></tr>
+  <tr><td data-label="Feature / permission">Sound output (speaker / headphones)</td><td data-label="What for">To play the short sounds the game sends, while you play.</td><td data-label="Stored or sent">The sounds are kept in memory only while the App runs. Not stored. What the App played goes back to the game (section 3).</td></tr>
   <tr><td data-label="Feature / permission">Microphone</td><td data-label="What for"><strong>Not used.</strong> The App does not request microphone access and records nothing.</td><td data-label="Stored or sent">—</td></tr>
   <tr><td data-label="Feature / permission">Bluetooth</td><td data-label="What for"><strong>Not used.</strong> The App does not request Bluetooth permissions.</td><td data-label="Stored or sent">—</td></tr>
   <tr><td data-label="Feature / permission">Location, contacts, photos, files</td><td data-label="What for"><strong>Not used.</strong></td><td data-label="Stored or sent">—</td></tr>
@@ -76,6 +77,7 @@
   <li><strong>Capabilities</strong>: which features this device can use (video, touch, tilt, buttons, vibration).</li>
   <li><strong>Input</strong>: touch positions, on-screen buttons and sticks, tilt and rotation, and timestamps used to measure latency.</li>
   <li><strong>Requests for button pictures</strong>: when a game draws its on-screen buttons with its own pictures, the IDs of the pictures the App does not have yet (each ID is calculated from the picture itself), so that the game sends only those.</li>
+  <li><strong>Sound status</strong>: whether this device can play the game's sounds, how many it played, how many came too late or before their sound arrived, dropouts, the output's delay and where the sound comes out (speaker, wired, Bluetooth). Used by the game to tell whether its sounds play well.</li>
   <li><strong>Connection status</strong>: how the video is arriving (delay, jitter, loss rate, received bitrate) and how fast this device can display it. Used to adapt the video quality and format (H.264 or JPEG) to your network and device automatically.</li>
 </ul>
 <p>The App receives the game's video, the layout of the on-screen buttons, the pictures of those buttons (PNG) and vibration signals from the game. The video is only displayed, never stored. The button pictures are kept in the cache described in section 4.</p>
@@ -86,6 +88,7 @@
 <ul>
   <li>The device ID (section 3), in the App's settings storage (Flutter's shared_preferences; UserDefaults on iOS).</li>
   <li>A "reconnect key" (resumeKey) per game: a random value the game gives at connection, paired with a random value from that game's QR code (which changes every time the game starts). Stored in the same place; up to the 8 most recent are kept and older ones are deleted.</li>
+  <li>The last game you connected to (from its QR code: the candidate addresses of the game's PC, the port, the passcode, the encryption key and the game's name) and the time it was saved. On iPhone the system may close the App while the screen is locked; this lets you reconnect to the same game afterwards without scanning the QR code again. Only one is kept, in the same place as the device ID; it is saved when you connect to a game and when the App goes to the background (for example, when you go to the home screen or lock the screen). It is used only within 5 minutes of being saved; after that it is deleted the next time you open the App. It is deleted at once when the connection to the game ends (you leave the game, the game ends, the game removes you, the connection cannot be made, or the App gives up reconnecting) and when you close the "You were playing" bar on the QR scanning screen with Forget (×).</li>
   <li>Records of the bonus mini game (your fastest time and how many times you cleared it), in the same place as the device ID.</li>
   <li><strong>Pictures of on-screen buttons</strong> that a game sent (PNG images made by the game's developer, for example a button drawn as a gem), in the App's cache folder (the cache folder of the App on Android, the Caches folder on iPhone), so that the next time you connect to that game it does not have to send them again. They are kept per game (in a folder whose name is calculated from the game's name in its QR code), with a small index of which pictures each game has and which were used most recently. The cache is limited to 8 MB per game, 32 MB in total and 16 games; past a limit, the least recently used pictures (or games) are deleted first. Each picture is checked when it is read, and a damaged one is deleted and received again. These pictures are not information about you and are never sent to the provider or anyone else. The system may also clear this cache by itself when storage runs low; the pictures are then simply received again.</li>
 </ul>
@@ -93,7 +96,7 @@
 <p>Nothing else is stored. The layout of the on-screen buttons is received from the game each time you connect and is not stored. QR images and game video are not stored.</p>
 <p><strong>How to delete</strong>: uninstall the App (on iPhone, delete the App), or on Android go to Settings → Apps → PadPlay → Storage → Clear data. After that, your next connection is treated as a new player. To delete only the button pictures on Android, choose Clear cache instead (the device ID and the records stay).</p>
 <h2 id="s5">5. Reading QR codes</h2>
-<p>On both Android and iOS, the App reads QR codes with an open-source library built into the App (zxing-cpp, the C++ port of ZXing). All camera frames are analyzed on the device. <strong>Camera frames, scan results and device information are never sent to the provider or to any third party such as Google or Apple.</strong> The contents of the QR code (the address of the game PC, a one-time token and the encryption key) are used only to connect to that game.</p>
+<p>On both Android and iOS, the App reads QR codes with an open-source library built into the App (zxing-cpp, the C++ port of ZXing). All camera frames are analyzed on the device. <strong>Camera frames, scan results and device information are never sent to the provider or to any third party such as Google or Apple.</strong> The contents of the QR code (the address of the game PC, a one-time passcode and the encryption key) are used only to connect to that game.</p>
 <h2 id="s6">6. Sharing with third parties</h2>
 <p>The provider does not receive your information and therefore does not share it with anyone. The only information that leaves the App is described in section 3 (the game PC you choose).</p>
 <p><strong>About "Send feedback"</strong>: when you tap "Send feedback", your device's mail app opens with the address (the contact in section 9) and a draft (the App's version, whether it is a test build, and the type of OS) filled in. The App itself sends nothing; you decide in your mail app whether to send it and what to write. If you send an email, the provider uses it only to reply and to improve the App, and does not pass it to anyone else.</p>
@@ -105,7 +108,7 @@
   <li>connection and video numbers (delay, losses, frames and so on) and the App's recent log;</li>
   <li>a <strong>report number</strong>: an 8-character value worked out from the game's QR code, used only to match the report with the game's report on the PC. It changes every time the game starts and does not identify you or your device.</li>
 </ul>
-<p>IP addresses have their last number hidden (for example "192.168.10.x"), and internet addresses and the QR code's join token and encryption key are removed. <strong>The Wi-Fi name, your location and the device ID (section 3) are not in it</strong> (the App does not read the Wi-Fi name or your location). "Send by email" only opens your mail app with the address (the contact in section 9) and the report as a draft. You decide in your mail app whether to send it, what to add and what to delete. "Copy" only puts the report on the clipboard so you can give it to, for example, the developer of the game you play. If you send a report, the provider uses it only to find and fix the cause of the problem and to reply, and does not pass it to anyone else. Reports and the emails they came in are deleted 90 days after the problem is resolved.</p>
+<p>IP addresses have their last number hidden (for example "192.168.10.x"), and internet addresses and the QR code's passcode and encryption key are removed. <strong>The Wi-Fi name, your location and the device ID (section 3) are not in it</strong> (the App does not read the Wi-Fi name or your location). "Send by email" only opens your mail app with the address (the contact in section 9) and the report as a draft. You decide in your mail app whether to send it, what to add and what to delete. "Copy" only puts the report on the clipboard so you can give it to, for example, the developer of the game you play. If you send a report, the provider uses it only to find and fix the cause of the problem and to reply, and does not pass it to anyone else. Reports and the emails they came in are deleted 90 days after the problem is resolved.</p>
 <h2 id="s7">7. Children</h2>
 <p>The App is not directed at children under 13.</p>
 <h2 id="s8">8. Changes to this policy</h2>

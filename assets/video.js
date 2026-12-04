@@ -1,9 +1,9 @@
 // video.js — 動画の札(自分たちの静止画と再生ボタン)を、押した時だけ YouTube の再生画面に替える。
 // 押すまでは YouTube に何も読みに行かない。読み込みはプライバシー強化モード(www.youtube-nocookie.com)。
-// 札の HTML は site/_tools/build.py(このサイト)と site/_tools/docs/app.js(PadPlay の文書)が作る:
+// 札の HTML は PadPlay のドキュメント(/padplay/docs/)の JS(from-padplay/ から来る _app/app.js)が作る:
 //   <div class="yt" data-yt="<動画 ID>" data-title="<題>"><a class="yt-poster" href="https://www.youtube.com/watch?v=<動画 ID>">…</a></div>
 //   JS が無い時や、Ctrl・中ボタンで押した時は、ふつうのリンクとして YouTube の頁を開く。
-// トップの「はじめかたの動画を見る」のように data-yt-dialog を付けたリンクは、頁の上に重ねた枠の中で再生する。
+// data-yt-dialog を付けたリンク(例: 「はじめかたの動画を見る」のボタン)は、頁の上に重ねた枠の中で再生する。
 (function () {
   "use strict";
 

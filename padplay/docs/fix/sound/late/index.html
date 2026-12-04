@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No sound from the phone | PadPlay</title>
+<meta name="description" content="The clip had not arrived, or the cue came too late A clip used for the first time plays once it reaches the phone, unless that is later than Max Late Ms (200 by default): a sound heard too late is dropped. Send clips that must play on time from the start ahead with PreloadPhoneSounds.">
+<link rel="canonical" href="https://petaf.dev/padplay/docs/fix/sound/late/">
+<link rel="alternate" hreflang="en" href="https://petaf.dev/padplay/docs/fix/sound/late/">
+<link rel="alternate" hreflang="ja" href="https://petaf.dev/padplay/docs/ja/fix/sound/late/">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/padplay/docs/_app/style.css?v=51b92e97e4">
+<style>.js #main > .fb { display: none; }</style>
+<script>document.documentElement.classList.add("js");</script>
+
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <a class="brand" id="brand" href="/padplay/docs/"><img src="/assets/mark.svg" alt="">PadPlay<small id="brandSub"></small></a>
+    <nav class="nav" id="nav" aria-label="menu"></nav>
+    <button class="sbtn" id="sbtn" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span id="sbtnTxt"></span><kbd>Ctrl K</kbd></button>
+    <button class="langbtn" id="langbtn" type="button"></button>
+  </div>
+</header>
+<main id="main"><div class="fb"><h1>No sound from the phone</h1><h2>The clip had not arrived, or the cue came too late</h2><ol><li>A clip used for the first time plays once it reaches the phone, unless that is later than Max Late Ms (200 by default): a sound heard too late is dropped. Send clips that must play on time from the start ahead with PreloadPhoneSounds.</li><li>Bluetooth headphones and speakers add delay of their own. GetPhoneSoundStats (Route, OutputLatencyMs) and PadPlay Debug show where the sound comes out (speaker, wired, Bluetooth) and the output&#x27;s delay.</li><li>How many played, how many could not because the clip had not arrived (NotReady) and how many were too late (Late) are in GetPhoneSoundStats and PadPlay Debug too.</li></ol><ul><li><a href="/padplay/docs/api/PadPlayHost/PreloadPhoneSounds/">host.PreloadPhoneSounds</a></li><li><a href="/padplay/docs/settings/MaxLateMs/">MaxLateMs</a></li><li><a href="/padplay/docs/api/PadPlayHost/GetPhoneSoundStats/">host.GetPhoneSoundStats</a></li></ul></div></main>
+<footer class="foot" id="foot"></footer>
+<div class="sov" id="sov" role="dialog" aria-modal="true">
+  <div class="sbox"><input id="sin" type="search" autocomplete="off" spellcheck="false"><div class="sres" id="sres"></div><div class="sfoot" id="sfoot"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/padplay/docs/_app/data.js?v=de3ce2e049"></script>
+<script src="/padplay/docs/_app/app.js?v=3c45c3c5e8"></script>
+<script src="/assets/video.js?v=369aaae253"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1e9d59d34ffb440f8ffabe7e8b5b50a1"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

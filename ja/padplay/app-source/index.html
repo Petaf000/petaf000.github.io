@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://api.petaf.dev; form-action https://api.petaf.dev; base-uri 'none'; object-src 'none'">
+<title>PadPlay のアプリのソース — ペタフ(Petaf)</title>
+<meta name="description" content="PadPlay SDK を購入した方は、PadPlay のスマホのアプリのソースコードを受け取り、自分の名前でコントローラーのアプリを公開できます。">
+<meta name="robots" content="noindex">
+<meta name="petaf-analytics" content="off">
+<link rel="alternate" hreflang="en" href="https://petaf.dev/padplay/app-source/">
+<link rel="alternate" hreflang="ja" href="https://petaf.dev/ja/padplay/app-source/">
+<link rel="canonical" href="https://petaf.dev/ja/padplay/app-source/">
+<meta name="theme-color" content="#15171C">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/padplay/app-source/app-source.css">
+<script src="/padplay/app-source/app-source.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="/ja/" aria-label="Petaf home"><img src="/assets/mark.svg" alt="" width="36" height="36"><span>PETAF</span></a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="/ja/">ホーム</a>
+      <a href="/ja/products/">製品</a>
+      <a href="/ja/contact/">お問い合わせ</a>
+      <a href="/ja/privacy/">プライバシー</a>
+    </nav>
+    <a class="lang" href="/padplay/app-source/" lang="en" hreflang="en">English</a>
+  </div>
+</header>
+<main>
+  <div class="wrap page narrow app-source">
+  <h1>PadPlay のアプリのソース</h1>
+  <p class="lead">PadPlay SDK を購入した方は、PadPlay のスマホのアプリのソースコードを受け取れます。あなたの名前・アイコン・アプリ ID で、コントローラーのアプリとして公開できます。</p>
+
+  <h2>申し込める人</h2>
+  <p>Unity Asset Store で PadPlay SDK を購入した方です。ライセンス 1 つにつき、GitHub のアカウント 1 つを登録できます。</p>
+
+  <h2>受け取れるもの</h2>
+  <ul>
+    <li>スマホのアプリ(Flutter。Android と iOS)のソースコードが入った、非公開の GitHub のリポジトリを読む権限</li>
+    <li>ビルドの手順と、アプリの名前・アプリ ID・アイコン・色を 1 つの設定ファイルで変える手順</li>
+    <li>アプリの新しいバージョンを出した時は、ソースも更新する予定です(お約束はできません)</li>
+  </ul>
+
+  <h2>用意するもの</h2>
+  <ul>
+    <li><strong>請求書番号(invoice number)</strong>。Asset Store にログインし、右上のイニシャルのメニューから <em>Order History</em>(注文履歴)を開くと、注文の横に表示されています。請求書(PDF)にも書いてあります。注文番号ではなく、請求書番号を入れてください。</li>
+    <li><strong>GitHub のアカウント</strong>。ユーザー名(github.com/<em>ユーザー名</em> の部分)を入れます。お持ちでなければ、<a href="https://github.com/signup">無料で作れます</a>。</li>
+  </ul>
+
+  <h2>利用条件(要点)</h2>
+  <ul>
+    <li>アプリを書き換えてビルドし、PadPlay SDK で作ったゲームのコントローラーのアプリとして、あなたの名前・アイコン・アプリ ID で公開できます。</li>
+    <li>ソースコードを人に渡したり公開したりすること、ソースコード・テンプレート・アセットとして売ることはできません。</li>
+    <li>アプリに含まれる第三者のコンポーネントには、それぞれのライセンスが適用されます。アプリのライセンスの画面は残してください。</li>
+    <li>保証はありません。条件を守らなかった時や、購入が返金された時は、権限と権利がなくなります。</li>
+  </ul>
+  <details class="terms" id="terms">
+    <summary>利用条件の全文を読む</summary>
+    <h3>1. 使える人</h3>
+    <p>「アプリのソース」とは、リポジトリのソースコード・素材・ビルドのためのファイルのことです。アプリのソースを使えるのは、Unity Asset Store で PadPlay SDK を購入し、その購入をペタフが確認した個人または法人(以下「あなた」)だけです。リポジトリを読めるようにするのは、購入したライセンス 1 つにつき GitHub のアカウント 1 つです。この権利を他の人に譲ることはできません。PadPlay SDK 本体には Unity Asset Store の EULA が適用され、この条件はアプリのソースだけに適用されます。</p>
+    <h3>2. してよいこと</h3>
+    <ul>
+      <li>アプリのソースを使う・書き換える・ビルドする。</li>
+      <li>ビルドしたアプリを、PadPlay SDK で作ったゲームのコントローラーのアプリとして、あなたの名前・アイコン・アプリ ID でアプリストアなどに公開し、配布する(配布はビルドした形でだけ。無料でも有料でもかまいません)。</li>
+      <li>あなたの社員や業務委託先に、あなたのための作業として扱わせる(その人たちにもこの条件を守らせてください)。</li>
+    </ul>
+    <h3>3. してはいけないこと</h3>
+    <ul>
+      <li>アプリのソースの全部または主要な部分を再配布すること、公開すること(公開のリポジトリ・公開のフォーク・ダウンロードのリンクなど)。</li>
+      <li>アプリのソースや、それを元にした物を、ソースコード・テンプレート・アセットとして売ること、配ること。</li>
+      <li>PadPlay SDK で作っていないゲームでも使えるコントローラーのアプリや SDK に使うこと。</li>
+      <li>PadPlay の名前・アイコン・アプリ ID でアプリを公開すること、ペタフが公開しているように見せること。</li>
+    </ul>
+    <h3>4. あなたのアプリ</h3>
+    <p>ビルドしたアプリの公開者はあなたです。ストアの掲載・プライバシーポリシー・署名の鍵、ストアの規約やあなたに適用される法律を守ることは、あなたの責任です。</p>
+    <h3>5. 第三者のコンポーネント</h3>
+    <p>アプリのソースは、第三者のコンポーネントをそれぞれのライセンスのもとで使っています(一覧はリポジトリにあります)。アプリを公開する時は、それらのライセンスを守ってください。アプリのライセンスの画面も残してください。</p>
+    <h3>6. 保証がないこと</h3>
+    <p>アプリのソースは現状のまま提供し、どんな保証もしません。法律で許される範囲で、ペタフはその利用によって生じた損害の責任を負いません。ペタフはリポジトリを更新することがありますが、アプリのソースの更新やサポートをする義務は負いません。</p>
+    <h3>7. 権利が終わる時</h3>
+    <p>この条件を守らなかった時、または PadPlay SDK の購入が返金・チャージバックされた時、ペタフはリポジトリを読めないようにし、この権利を終わらせることがあります。権利が終わったら、アプリのソースからビルドしたアプリの配布をやめ、手元のアプリのソースを消してください。</p>
+    <h3>8. 準拠法と裁判所</h3>
+    <p>この条件は日本の法律に従います。この条件またはアプリのソースについての争いは、東京地方裁判所を第一審の専属の管轄裁判所とします。</p>
+  </details>
+
+  <h2>申し込む</h2>
+  <form class="request" id="request" method="post" action="https://api.petaf.dev/api/app-source/request" accept-charset="utf-8" novalidate>
+    <input type="hidden" name="lang" value="ja">
+    <div class="field">
+      <label for="invoice">請求書番号(invoice number)</label>
+      <input id="invoice" name="invoice" type="text" inputmode="text" autocomplete="off" spellcheck="false" required maxlength="40" aria-describedby="invoice-hint">
+      <p class="hint" id="invoice-hint">英数字。Asset Store の Order History(注文履歴)にあります。</p>
+    </div>
+    <div class="field">
+      <label for="github">GitHub のユーザー名</label>
+      <input id="github" name="github" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="39" pattern="[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}">
+    </div>
+    <div class="field hp" aria-hidden="true">
+      <label for="website">ここには何も入れないでください</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="field check">
+      <input id="agree" name="agree" type="checkbox" value="on" required>
+      <label for="agree"><a href="#terms">利用条件</a>を読み、同意します。</label>
+    </div>
+    <button class="button" type="submit">送る</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </form>
+  <p class="form-note">送った情報の扱いは、<a href="#privacy">このページの下</a>に書いてあります。</p>
+
+  <h2>送った後</h2>
+  <ul>
+    <li>GitHub から、あなたのアカウントに招待が届きます(メールと github.com の通知)。7 日以内に承認してください。</li>
+    <li>招待の期限が切れた時は、同じ請求書番号とユーザー名で、もう一度このフォームから送ってください。</li>
+    <li>別の GitHub アカウントに移したい時や、うまくいかない時は、<a class="mail" href="mailto:petaf570@gmail.com">petaf570@gmail.com</a> までご連絡ください。</li>
+  </ul>
+
+  <h2 id="privacy">送った情報の扱い</h2>
+  <p>このフォームで送った情報は、購入の確認と、GitHub のアカウントをリポジトリに招待するためだけに使います。</p>
+  <h3>受け取るもの</h3>
+  <ul>
+    <li>請求書番号</li>
+    <li>GitHub のユーザー名</li>
+    <li>利用条件に同意したこと</li>
+    <li>IP アドレス(短い間に何度も送られるのを防ぐためだけに使います)</li>
+  </ul>
+  <h3>ほかに渡す先</h3>
+  <ul>
+    <li>請求書番号は、購入を確かめるために Unity(Asset Store)へ送ります。</li>
+    <li>ユーザー名は、アカウントを確かめて招待を送るために GitHub へ送ります。</li>
+    <li>フォームは Cloudflare の上で動く小さなプログラムで受け付けていて、下の記録も Cloudflare に保存します。</li>
+  </ul>
+  <p>これ以外の人や会社に渡したり、売ったりはしません。</p>
+  <h3>保存するもの</h3>
+  <ul>
+    <li>購入ごとの記録。請求書番号のハッシュ(番号そのものではありません)と末尾 4 文字、Unity から返ってくる製品名・購入日・ライセンスの数、GitHub のアカウントごとのユーザー名・アカウントの ID・最初と最後に申し込んだ日時・同意した日時です。リポジトリを読む権限をこの記録で管理しているため、期限は決めずに保存します。</li>
+    <li>何度も送られるのを防ぐための記録。IP アドレスのハッシュと回数で、2 時間で自動的に消えます。</li>
+    <li>動作の記録(ログ)。フォームのプログラムが申し込みを受けた時に自分で書く行(何が起きたか・GitHub のユーザー名・請求書番号の末尾 4 文字)だけです。IP アドレスなどの接続の情報は入りません。7 日以内に Cloudflare が消します。</li>
+  </ul>
+  <p>このページでは Cookie もアクセス解析も使いません。</p>
+  <h3>記録を消したい時</h3>
+  <p>GitHub のユーザー名を書いて、<a class="mail" href="mailto:petaf570@gmail.com">petaf570@gmail.com</a> までご連絡ください。記録を消します。権限はこの記録で管理しているため、リポジトリを読む権限もあわせて外します。</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Petaf · <a href="/ja/contact/">お問い合わせ</a> · <a href="/ja/privacy/">プライバシー</a></p>
+  </div>
+</footer>
+</body>
+</html>

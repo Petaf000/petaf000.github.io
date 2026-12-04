@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="ja" href="https://petaf.dev/padplay/docs/ja/api/PadPlayAwayPause/">
 <meta name="theme-color" content="#f7f4ee">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/padplay/docs/_app/style.css?v=9bf884f315">
+<link rel="stylesheet" href="/padplay/docs/_app/style.css?v=51b92e97e4">
 <style>.js #main > .fb { display: none; }</style>
 <script>document.documentElement.classList.add("js");</script>
 
@@ -24,14 +24,14 @@
     <button class="langbtn" id="langbtn" type="button"></button>
   </div>
 </header>
-<main id="main"><div class="fb"><h1>API リファレンス</h1><p>PadPlay のすべての型・メンバー・設定項目をこのページにまとめています。名前や意味で絞り込めます。</p><h2>PadPlayAwayPause</h2><p>参加していたプレイヤーのスマホが離れた・切れた(ホストが同じスマホを待っている)間、ゲームの画面をぼかした絵の上に「PAUSE」と「スマホを繋げてください」を出してゲームを止め、全員が戻ったら消して続けます。SDK はこれを置いたシーンでしかゲームを止めません。Built-in と URP のどちらでも動きます。</p><ul><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/PauseOnGlance/"><code>PauseOnGlance</code></a> — 目を離しただけ(通知の幕・アプリの「切断しますか」が上にある = Glance)でも止めます。オフ(既定)なら、Away とつながりが切れた時だけです。</li><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/IsPaused/"><code>IsPaused</code></a> — 止めているか(IsAnyPaused はシーンのどれか 1 つでも)と、待っているプレイヤーの枠です。Time.timeScale で止まらない物(キーやほかのスマホのボタンを直接読む所、スケールしない時間)は、これを見て止めます。</li><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/Paused/"><code>Paused</code></a> — 一時停止の画面が出た・消えた時に呼ばれます(Time.timeScale と音を止めた後・戻した後)。Video Player や自分の時計を止めるのに使います。</li><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/"><code>設定</code></a> — Pause Time = Time.timeScale を 0 に(物理・アニメーション・Time.deltaTime)、Pause Audio = AudioListener.pause。どちらも戻す時は前の値です。Blur Background がオフなら暗い画面。Title・Message が空なら「PAUSE」「スマホを繋げてください」(英語は Paused・Please reconnect your phone)で、言語はホストの Display Language(Use Host Language をオフにすると Language。Auto は端末の言語)。日本語は、Font を決めなければ端末の日本語のフォントで描きます。</li></ul></div></main>
+<main id="main"><div class="fb"><h1>API リファレンス</h1><p>PadPlay のすべての型・メンバー・設定項目をこのページにまとめています。名前や意味で絞り込めます。</p><h2>PadPlayAwayPause</h2><p>参加していたプレイヤーのスマホが離れた・切れた(ホストが同じスマホを待っている)間、ゲームの画面をぼかした絵の上に「PAUSE」と「スマホを繋げてください」を出してゲームを止め、全員が戻ったら消して続けます。SDK はこれを置いたシーンでしかゲームを止めません。Built-in と URP のどちらでも動きます。</p><ul><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/PauseOnGlance/"><code>PauseOnGlance</code></a> — 目を離しただけ(通知の幕・アプリの「切断しますか」が上にある = Glance)でも止めます。オフ(既定)なら、Away とつながりが切れた時だけです。</li><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/IsPaused/"><code>IsPaused</code></a> — 止めているか(IsAnyPaused はシーンのどれか 1 つでも)と、待っているプレイヤーの枠です。Time.timeScale で止まらない物(キーやほかのスマホのボタンを直接読む所、スケールしない時間)は、これを見て止めます。</li><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/Paused/"><code>Paused</code></a> — 一時停止の画面が出た・消えた時に呼ばれます(Time.timeScale と音を止めた後・戻した後)。Video Player や自分の時計を止めるのに使います。</li><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/ScreenStyle/"><code>ScreenStyle</code></a> — Message(既定)は PAUSE と「スマホを繋げてください」の 2 行です。Players はプレイヤーの画面で、プレイヤーごとのカード(接続中・離れています・残りの時間つきの待っています・空き)と参加の QR コードを出します。止まっている間に、離れたスマホも別のスマホも参加でき、スマホのボタンを押した順に P1・P2…を決め直せ(PadPlayPlayerOrder)、PC の Enter かスマホのボタンの長押しで、いない人を待たずに続けられます。サンプルは Players です。</li><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/ContinueWithCurrentPlayers/"><code>ContinueWithCurrentPlayers</code></a> — 待っている人の枠を host.Kick で空けて(離れているスマホは切れます)、ゲームを続けます。残った人は P1・P2…と詰めて付け直します。ChooseOrderAgain は順番の決め直しを初めからにします。</li><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/Players/"><code>Players の設定</code></a> — Screen Style が Players の時だけ使います。Allow Reorder = スマホのボタンで順番を決め直す(既定オン)。Allow Continue = いない人を待たずに続ける(既定オン)。Continue Hold Seconds = 続けるのにスマホのボタンを押し続ける長さ(既定 2 秒)。Continue Key = 続ける PC のキー(既定 Enter。テンキーの Enter も)。Reorder Key = 決め直しをやり直す PC のキー(既定 Backspace)。</li><li><a href="/padplay/docs/ja/api/PadPlayAwayPause/"><code>設定</code></a> — Pause Time = Time.timeScale を 0 に(物理・アニメーション・Time.deltaTime)、Pause Audio = AudioListener.pause。どちらも戻す時は前の値です。Blur Background がオフなら暗い画面。Title・Message が空なら「PAUSE」「スマホを繋げてください」(英語は Paused・Please reconnect your phone)で、言語はホストの Display Language(Use Host Language をオフにすると Language。Auto は端末の言語)。日本語は、Font を決めなければ端末の日本語のフォントで描きます。</li></ul></div></main>
 <footer class="foot" id="foot"></footer>
 <div class="sov" id="sov" role="dialog" aria-modal="true">
   <div class="sbox"><input id="sin" type="search" autocomplete="off" spellcheck="false"><div class="sres" id="sres"></div><div class="sfoot" id="sfoot"></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="/padplay/docs/_app/data.js?v=e2d922ac9e"></script>
-<script src="/padplay/docs/_app/app.js?v=e9d5eb01f1"></script>
+<script src="/padplay/docs/_app/data.js?v=de3ce2e049"></script>
+<script src="/padplay/docs/_app/app.js?v=3c45c3c5e8"></script>
 <script src="/assets/video.js?v=369aaae253"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1e9d59d34ffb440f8ffabe7e8b5b50a1"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

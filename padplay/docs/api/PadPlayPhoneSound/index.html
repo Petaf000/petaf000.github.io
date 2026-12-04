@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PadPlayPhoneSound — API reference | PadPlay</title>
+<meta name="description" content="Plays a clip on a player&#x27;s phone, set up in the Inspector like an AudioSource; call Play from a button&#x27;s OnClick and the like. It sends the clip to the phones when it starts, so Play sounds at once. Turn on the Sound module on the PadPlay Host.">
+<link rel="canonical" href="https://petaf.dev/padplay/docs/api/">
+<link rel="alternate" hreflang="en" href="https://petaf.dev/padplay/docs/api/PadPlayPhoneSound/">
+<link rel="alternate" hreflang="ja" href="https://petaf.dev/padplay/docs/ja/api/PadPlayPhoneSound/">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/padplay/docs/_app/style.css?v=51b92e97e4">
+<style>.js #main > .fb { display: none; }</style>
+<script>document.documentElement.classList.add("js");</script>
+
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <a class="brand" id="brand" href="/padplay/docs/"><img src="/assets/mark.svg" alt="">PadPlay<small id="brandSub"></small></a>
+    <nav class="nav" id="nav" aria-label="menu"></nav>
+    <button class="sbtn" id="sbtn" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span id="sbtnTxt"></span><kbd>Ctrl K</kbd></button>
+    <button class="langbtn" id="langbtn" type="button"></button>
+  </div>
+</header>
+<main id="main"><div class="fb"><h1>API reference</h1><p>Every PadPlay type, member and setting on one page. Filter by name or meaning.</p><h2>PadPlayPhoneSound</h2><p>Plays a clip on a player&#x27;s phone, set up in the Inspector like an AudioSource; call Play from a button&#x27;s OnClick and the like. It sends the clip to the phones when it starts, so Play sounds at once. Turn on the Sound module on the PadPlay Host.</p><ul><li><a href="/padplay/docs/api/PadPlayPhoneSound/Play/"><code>Play</code></a> — Play plays it on the phone(s) and returns how many. Stop stops the looping sounds it started.</li><li><a href="/padplay/docs/api/PadPlayPhoneSound/PlayerSlot/"><code>PlayerSlot</code></a> — Whose phone plays it. -1 (AllPlayers) = everyone.</li><li><a href="/padplay/docs/api/PadPlayPhoneSound/Clip/"><code>Clip</code></a> — The clip, volume (0 to 1), speed (0.25 to 4) and whether it repeats. The clip&#x27;s Load Type must be Decompress On Load.</li><li><a href="/padplay/docs/api/PadPlayPhoneSound/AlsoPlayOnPc/"><code>AlsoPlayOnPc</code></a> — Also plays the clip on the PC, on this GameObject&#x27;s AudioSource if it has one.</li></ul></div></main>
+<footer class="foot" id="foot"></footer>
+<div class="sov" id="sov" role="dialog" aria-modal="true">
+  <div class="sbox"><input id="sin" type="search" autocomplete="off" spellcheck="false"><div class="sres" id="sres"></div><div class="sfoot" id="sfoot"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/padplay/docs/_app/data.js?v=de3ce2e049"></script>
+<script src="/padplay/docs/_app/app.js?v=3c45c3c5e8"></script>
+<script src="/assets/video.js?v=369aaae253"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1e9d59d34ffb440f8ffabe7e8b5b50a1"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

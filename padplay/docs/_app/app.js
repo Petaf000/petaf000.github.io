@@ -7,7 +7,7 @@
 // --- data ---
 const D = window.PADPLAY_DOCS;
 const J = id => D[id];
-const BASE = D.base, PROTO = !!D.proto;
+const BASE = D.base;
 const API = J("data-api"), REC = J("data-recipes"), FIX = J("data-fix"), START = J("data-start"),
       FLOW = J("data-flow"), CON = J("data-concepts"), MENUS = J("data-menus"), MSG = J("data-messages"), IDX = J("data-search"), IMG = J("data-images"),
       VIDEOS = J("data-videos") || {};
@@ -25,13 +25,12 @@ const UI = {
         copy: "コピー", copied: "コピーしました", linkCopied: "リンクをコピーしました",
         place: "シーンに追加する", set: "Inspector で設定する", code: "スクリプトを書く", try: "動かしてみる",
         next: "次に読む", sample: "サンプル", modules: "モジュール", time: "所要時間",
-        ifnot: "うまく動かないとき", apiHere: "このページの API", soon: "準備中", answer: "対処", related: "関連",
+        ifnot: "うまく動かないとき", apiHere: "このページの API", answer: "対処", related: "関連",
         def: "既定値", locked: "再生中は変更不可", filterPh: "名前や意味で絞り込む(例: 振動、slot)", settings: "設定項目(Inspector)",
         allTypes: "すべての API", flowLead: "スマホが参加してから離れるまでの流れです。段階を選ぶと、そこで届くイベントと API を表示します。",
         noHit: "見つかりませんでした。別の言葉で試してください。",
         kinds: { recipe: "作り方", fix: "困ったときは", api: "API", setting: "設定項目", menu: "メニュー", message: "画面に出る文言", page: "ページ" },
         say: { phone: "スマホの表示", pc: "PC の QR コードの下", game: "ゲームの画面", debug: "PadPlay Debug の表示", console: "Unity の Console", none: "" },
-        mocks: "ほかの画面の案", proto: "試作です。API 名・既定値・メニューは実際のコードに合わせています。",
         wheelTurn: "スマホを回す", nav: "↑↓ で選択 · Enter で開く · Esc で閉じる",
         apiLead: "名前でも、意味でも探せます。型ごとのページと、似た名前の違いをまとめています。",
         setLead: "Host の Inspector と同じ順に並べています。上が Inspector の表示名、下がコードでの名前です。",
@@ -49,13 +48,12 @@ const UI = {
         copy: "Copy", copied: "Copied", linkCopied: "Link copied",
         place: "Add to the scene", set: "Set in the Inspector", code: "Write the script", try: "Try it",
         next: "Read next", sample: "Sample", modules: "Modules", time: "Time",
-        ifnot: "If it doesn't work", apiHere: "API on this page", soon: "Coming soon", answer: "Fix", related: "Related",
+        ifnot: "If it doesn't work", apiHere: "API on this page", answer: "Fix", related: "Related",
         def: "default", locked: "locked in Play mode", filterPh: "Filter by name or meaning (e.g. vibrate, slot)", settings: "Settings (Inspector)",
         allTypes: "Full API reference", flowLead: "What happens from a phone joining to leaving. Pick a stage to see its events and API.",
         noHit: "Nothing found. Try other words.",
         kinds: { recipe: "Guides", fix: "Troubleshooting", api: "API", setting: "Settings", menu: "Menus", message: "On-screen text", page: "Pages" },
         say: { phone: "On the phone", pc: "Under the QR code on the PC", game: "In the game", debug: "In PadPlay Debug", console: "Unity Console", none: "" },
-        mocks: "Drafts for other screens", proto: "Prototype. API names, defaults and menus match the code.",
         wheelTurn: "Turn the phone", nav: "↑↓ select · Enter open · Esc close",
         apiLead: "Find things by name or by meaning. One page per type, with similar names compared.",
         setLead: "In the same order as the Host Inspector. Inspector label on top, code path below.",
@@ -230,8 +228,7 @@ function panelStart() {
 function viewRecipes() {
   return `<p class="crumb"><a href="${href("")}">${u("home")}</a></p><h1>${u("makeTitle")}</h1>
   <p class="lead">${lang === "ja" ? "よく作るものを、置くもの・設定・スクリプトの順にまとめています。" : "Common things to build: what to add, what to set and the script."}</p>
-  <ul class="rows" style="margin-top:32px">${REC.items.map(r => `<li>${rlink(r)}</li>`).join("")}
-    ${REC.stubs.length ? `<li class="later">${u("soon")}: ${REC.stubs.map(s => esc(t(s.title))).join(lang === "ja" ? "、" : ", ")}</li>` : ""}</ul>`;
+  <ul class="rows" style="margin-top:32px">${REC.items.map(r => `<li>${rlink(r)}</li>`).join("")}</ul>`;
 }
 
 // --- guide (recipe) ---
@@ -240,7 +237,7 @@ function viewRecipe(id) {
   if (!r) return notFound();
   const art = demoSvg(r.demo, false);
   const demo = r.demo === "wheel" ? wheelDemo() : art ? `<div class="demo wheel">${art}</div>` : `<figure class="demo"><img src="${img(r.demo.slice(4))}" alt=""></figure>`;
-  const sample = r.sample ? `<span><b>${u("sample")}</b>${esc(r.sample[0])}(${esc(t(r.sample[2]))})</span>` : `<span><b>${u("sample")}</b>${esc(t(r.near))}</span>`;
+  const sample = r.sample ? `<span><b>${u("sample")}</b>${esc(r.sample[0])}</span>` : `<span><b>${u("sample")}</b>${esc(t(r.near))}</span>`;
   return `<div class="rhead" data-a="top">
     <div><p class="crumb"><a href="${href("")}">${u("home")}</a> / <a href="${href("recipes")}">${u("make")}</a></p>
       <h1>${esc(t(r.title))}</h1><p class="lead">${esc(t(r.lead))}</p>
@@ -302,9 +299,26 @@ function pointerSvg(small) {
     <text x="180" y="186" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#8a847a">A = click</text>`}
   </svg>`;
 }
-// a drawn picture for a guide (pointer, pause), or "" for a photo (img:…) and the wheel
+// a drawn picture for a guide (pointer, sound, pause), or "" for a photo (img:…) and the wheel
 function demoSvg(kind, small) {
-  return kind === "pointer" ? pointerSvg(small) : kind === "pause" ? pauseSvg(small) : "";
+  return kind === "pointer" ? pointerSvg(small) : kind === "sound" ? soundSvg(small) : kind === "pause" ? pauseSvg(small) : "";
+}
+// two phones: the one that pressed A plays the sound; the PC stays silent
+function soundSvg(small) {
+  const waves = (cx, cy, k, sw) => [1, 2, 3].map(i => `<path d="M${cx + i * 14 * k} ${cy - i * 12 * k}A${i * 18 * k} ${i * 18 * k} 0 0 1 ${cx + i * 14 * k} ${cy + i * 12 * k}" fill="none" stroke="#ffc93c" stroke-width="${sw}" stroke-linecap="round" opacity="${1.1 - i * 0.25}"/>`).join("");
+  if (small)
+    return `<svg viewBox="0 0 360 210" width="76" height="44" aria-hidden="true">
+    <rect x="50" y="45" width="170" height="120" rx="16" fill="#2a251f" stroke="#efe9de" stroke-opacity=".9" stroke-width="8"/>
+    <circle cx="135" cy="105" r="28" fill="#ffc93c"/>${waves(222, 105, 1.5, 11)}</svg>`;
+  const key = (x, hot) => `<circle cx="${x}" cy="152" r="13" fill="${hot ? "#ffc93c" : "#3a332b"}" stroke="#efe9de" stroke-opacity="${hot ? 0 : 0.35}"/><text x="${x}" y="156.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="${hot ? "#1f1b16" : "#efe9de"}">A</text>`;
+  return `<svg viewBox="0 0 360 210" aria-hidden="true">
+    <rect x="120" y="12" width="120" height="70" rx="6" fill="#2a251f" stroke="#efe9de" stroke-opacity=".9" stroke-width="3"/>
+    <path d="M180 82v10M156 94h48" stroke="#efe9de" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M163 41h8l10-9v28l-10-9h-8z" fill="#8a847a"/><path d="M188 40l11 11M199 40l-11 11" stroke="#8a847a" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="30" y="118" width="120" height="68" rx="10" fill="#2a251f" stroke="#3A8DFF" stroke-width="2.5"/>${key(118, true)}${waves(150, 152, 1, 2.5)}
+    <rect x="222" y="118" width="110" height="68" rx="10" fill="#2a251f" stroke="#FF5A4E" stroke-width="2.5"/>${key(300, false)}
+    <text x="180" y="204" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#8a847a">PlayOnPhone(slot, clip)</text>
+  </svg>`;
 }
 // the game under a blurred pause screen while a phone is away
 function pauseSvg(small) {
@@ -378,8 +392,7 @@ function viewApiAll(focus) {
   const typesIn = g => API.types.filter(x => x.group === g);
   const gname = g => g === "common" ? (lang === "ja" ? "入力を読む型" : "Reading input") : t(API.groups[g]);
   const side = `<aside class="side apiside">${groups.filter(g => typesIn(g).length).map(g => `<h4>${esc(gname(g))}</h4>${typesIn(g).map(T => `<a href="${href("api/" + T.id)}" data-jump="t-${T.id}" class="${focus === T.id ? "on" : ""}">${T.id}</a>`).join("")}`).join("")}
-    <h4>${u("settings")}</h4><a href="${href("settings")}" data-jump="settings">Settings</a>
-    ${API.stubs.length ? `<h4>${u("soon")}</h4>${API.stubs.map(x => `<span class="stub">${x.id}</span>`).join("")}` : ""}</aside>`;
+    <h4>${u("settings")}</h4><a href="${href("settings")}" data-jump="settings">Settings</a></aside>`;
   // on this page "most used" is not a group: its members go to methods/properties or events by kind
   const dg = m => m.g === "common" ? (m.kind === "event" ? "events" : "methods") : m.g;
   const ORDER = ["methods", "events", "settings", "phone", "check", "more", "place"];
@@ -503,57 +516,6 @@ function viewConcepts(sel) {
     <div class="links" style="margin-top:12px">${c.items.map(refLink).join("")}${(c.out || []).map(([lab, h]) => `<a href="${esc(t(h))}">${esc(t(lab))}</a>`).join("")}</div></section>`).join("")}`;
 }
 
-// --- drafts of other screens ---
-function viewMock(which) { return which === "store" ? mockStore() : mockWelcome(); }
-function mockWelcome() {
-  const ja = lang === "ja";
-  const notes = ja ? ["説明文より先に、今どこまで準備できているかを出します。足りないものには、直すボタンを付けます。",
-                      "次にやることを 1 つだけ大きく出します。状態に合わせて変わります(Host が無い → 追加、再生していない → 再生、スマホが無い → QR か仮想スマホ)。",
-                      "サイトと同じ検索です。結果は Web の同じ場所を開きます。",
-                      "作り方は、サンプルのシーンと Web の手順の両方へ進めます。",
-                      "困ったときは症状から選びます。よくある 3 つだけをここに出し、残りは Web へ案内します。"]
-                   : ["Show what is ready before any text, with a button to fix what is missing.",
-                      "One next step, large. It changes with the state (no Host → add it, not playing → press Play, no phone → QR or a virtual phone).",
-                      "The same search as the site; results open the same place on the web.",
-                      "Each guide opens both the sample scene and the web guide.",
-                      "Troubleshooting starts from the symptom: the three most common here, the rest on the web."];
-  return `<p class="crumb">${u("mocks")}</p><h1>${ja ? "Welcome ウィンドウの案" : "Welcome window (draft)"}</h1>
-  <p class="lead">${ja ? "エディタの中でも、探す・わかる・使えるの順に並べます。" : "Find, understand and use, inside the Editor."}</p>
-  <div class="mockwrap"><div class="uwin"><div class="tab"><span>PadPlay</span></div><div class="in">
-    <div class="u-h"><img src="${img("mark")}" width="20" height="20" alt="">PadPlay<span class="sp">${ja ? "日本語 ▾" : "English ▾"}</span></div>
-    <div class="u-state">${num(1, true)}<div><span class="ok">✓</span> Input System</div><div><span class="ng">✕</span> ${ja ? "シーンに Host" : "Host in scene"}</div><div><span class="wait">–</span> ${ja ? "スマホ" : "Phone"}</div></div>
-    <div class="u-next">${num(2, true)}<b>${ja ? "次に: シーンに PadPlay を追加" : "Next: add PadPlay to the scene"}</b><span class="p">GameObject → PadPlay → PadPlay Setup</span><span class="u-btn">${ja ? "追加" : "Add"}</span></div>
-    <div class="u-search">${ja ? "作り方・困ったこと・API を検索" : "Search guides, problems, API"}</div>
-    <div class="u-cols">
-      <div class="u-col"><h5>${ja ? "作り方" : "Guides"}</h5>${REC.items.map(r => `<div class="u-item">${esc(t(r.title))}<small>${r.sample ? (ja ? "サンプル" : "Sample") : "Web"}</small></div>`).join("")}</div>
-      <div class="u-col"><h5>${ja ? "困ったときは" : "Troubleshooting"}</h5><div class="u-item">${ja ? "つながらない" : "Can't connect"}<small>${ja ? "接続タブ" : "Connection"}</small></div><div class="u-item">${ja ? "映像が乱れる" : "Broken video"}<small>Web</small></div><div class="u-item">${ja ? "入力が届かない" : "No input"}<small>Web</small></div></div>
-      <div class="u-col"><h5>${ja ? "サンプル" : "Samples"}</h5><div class="u-item">${ja ? "すべて入れて Sample Hub を開く" : "Import all, open the Sample Hub"}</div><div class="u-item">${ja ? "仮想スマホで試す" : "Try with Virtual Phones"}</div></div>
-    </div></div></div>
-    <div class="notes">${notes.map((n, i) => `<div>${num(i + 1, true)}<span>${esc(n)}</span></div>`).join("")}</div></div>`;
-}
-function mockStore() {
-  const ja = lang === "ja";
-  const notes = ja ? ["1 行目で何の商品かがわかるようにします。",
-                      "できることを、文章より先にサンプルの画像 3 枚で見せます。",
-                      "買う前に知っておくべき条件(アプリが要る、同じ Wi-Fi)を最初の画面に出します。",
-                      "はじめ方は 3 行だけにして、続きは文書の該当ページへ直接リンクします。",
-                      "Lite との違いは 1 行で書きます。"]
-                   : ["The first line says what it is.",
-                      "Three sample pictures show what it does before any paragraph.",
-                      "What buyers must know (the app, the same Wi-Fi) is on the first screen.",
-                      "Getting started in three lines, with deep links to the guides.",
-                      "Lite in one line."];
-  return `<p class="crumb">${u("mocks")}</p><h1>${ja ? "Asset Store の説明文の案" : "Asset Store description (draft)"}</h1>
-  <p class="lead">${ja ? "ストアの本文は英語です。" : "The store text is in English."}</p>
-  <div class="mockwrap"><div class="store"><div class="bar">Asset Store / Tools / Input Management / PadPlay SDK</div><div class="in">
-    <h3>${num(1, true)} Your phone is a second screen</h3>
-    <p>PadPlay turns phones into game controllers with their own screen: touch, gyro, buttons, vibration and a picture just for that player.</p>
-    <div class="tiles"><figure><img src="${img("floating-island")}" alt=""><figcaption>${num(2, true)} A zoom lens in your hand</figcaption></figure><figure><img src="${img("treasure-map")}" alt=""><figcaption>A private map per player</figcaption></figure><figure><img src="${img("gyro-window")}" alt=""><figcaption>Two players look into one room</figcaption></figure></div>
-    <div class="req"><div>${num(3, true)} <b>Free PadPlay app</b> on every phone (Android 7.0+ / iOS 15+)</div><div><b>Same Wi-Fi</b> for PC and phones; no play over the internet</div><div><b>Windows 10 / 11</b>, Unity 2022.3.62f3+</div></div>
-    <div><b>${num(4, true)} Running in 5 minutes</b><ol style="margin:4px 0 0;padding-left:1.3em"><li>GameObject → PadPlay → PadPlay Setup</li><li>Press Play and scan the QR code with the app</li><li>Read the phone like any gamepad: <code>host.GetPad(0).buttonSouth</code></li></ol></div>
-    <p style="font-size:13px;color:#555">${num(5, true)} Free <b>PadPlay Lite</b>: same API and player count, no second-screen video.</p>
-  </div></div><div class="notes">${notes.map((n, i) => `<div>${num(i + 1, true)}<span>${esc(n)}</span></div>`).join("")}</div></div>`;
-}
 const notFound = () => `<h1>404</h1><p style="margin-top:12px"><a href="${href("")}">${u("home")}</a></p>`;
 
 // --- search ---
@@ -617,9 +579,7 @@ function frame(route) {
   $("#langbtn").textContent = u("other");
   $("#brandSub").textContent = lang === "ja" ? "ドキュメント" : "Docs";
   const site = lang === "ja" ? "/ja/" : "/";
-  $("#foot").innerHTML = PROTO
-    ? `<span>${u("proto")}</span><a href="${href("mock/welcome")}">${lang === "ja" ? "Welcome ウィンドウの案" : "Welcome window draft"}</a><a href="${href("mock/store")}">${lang === "ja" ? "Asset Store の説明文の案" : "Asset Store text draft"}</a>`
-    : `<span>© ${D.year} Petaf</span><a href="${site}">petaf.dev</a><a href="${site}contact/">${lang === "ja" ? "お問い合わせ" : "Contact"}</a><a href="${site}privacy/">${lang === "ja" ? "プライバシー" : "Privacy"}</a>`;
+  $("#foot").innerHTML = `<span>© ${D.year} Petaf</span><a href="${site}">petaf.dev</a><a href="${site}contact/">${lang === "ja" ? "お問い合わせ" : "Contact"}</a><a href="${site}privacy/">${lang === "ja" ? "プライバシー" : "Privacy"}</a>`;
   document.documentElement.lang = lang;
 }
 function parse() {
@@ -647,7 +607,6 @@ function render() {
   else if (a === "api" || a === "settings") html = viewApiAll(a === "api" ? b : null);
   else if (a === "flow") html = viewFlow(b);
   else if (a === "concepts") html = viewConcepts(b);
-  else if (a === "mock" && PROTO) html = viewMock(b);
   else html = notFound();
   $("#main").innerHTML = html;
   document.title = (document.querySelector("#main h1")?.textContent || "PadPlay") + " | PadPlay";

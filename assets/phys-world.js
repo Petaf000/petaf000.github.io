@@ -1,16 +1,16 @@
 // phys-world.js — トップの DetPhys の札の遊び(ES モジュール。phys.js が、段が見えそうになった時に読む)。
-// 歯車のような凹のリングの中で、物が転がる。リングを回すと、中の物が転がる。物理は DetPhys の見本(WebAssembly)が計算し、
-// ここは入力を整数にして渡すのと、描くのだけ。見本は /detphys/demo/(札の data-phys)の detphys_demo.js が読む(使い方はそこの README.md)。
+// 歯車のような凹のリングの中で、物が転がる。リングを回すと、中の物が転がる。物理は DetPhys のサンプル(WebAssembly)が計算し、
+// ここは入力を整数にして渡すのと、描くのだけ。サンプルは /detphys/demo/(札の data-phys)の detphys_demo.js が読む(使い方はそこの README.md)。
 // - ドラッグ(マウス・指): リングの真ん中から見た指の角度が変わった分だけ、リングが回る(つかんで回す)。
 // - 傾き(スマホ。「傾けて回す」を押した人だけ): リングは画面といっしょに傾き、中の物は現実の下へ落ちる(逆さに持てば画面の上の方へ)。
-//   見本の世界はそのまま(重力は世界の下、入力はリングの角度だけ)で、リングの世界の角度 = 端末の傾き φ + ドラッグで足した分 δ にし、
+//   サンプルの世界はそのまま(重力は世界の下、入力はリングの角度だけ)で、リングの世界の角度 = 端末の傾き φ + ドラッグで足した分 δ にし、
 //   描く時に場面全体を φ だけ逆に回す(カメラを回す)。画面の上ではリングは δ だけ回って見え、物は現実の下へ落ちて見える。
 //   φ は重力の向きを画面の面に写した角度(0〜360 度の全部。画面の向き(縦・横)も考える)。iOS は押した時に許可を聞く。
 //   ドラッグで足した δ は、離した後もそのまま残す(手で回したダイヤルは、離した所で止まる。勝手に戻すと、触っていないのに中の物が動く)。
 // - キーボード: 左右の矢印キーで回す。Home で 0 度へ。
 // - 時間: 実時間をためて 60 Hz の tick を回す(1 フレームで多くても MAX_TICKS_PER_FRAME 回。遅い端末で追いつこうとして固まらない)。
 //   段が画面の外・タブが隠れている間は、tick も描くのも止める。
-// - 見本が読めない・動かない時は、札の絵のまま(canvas を出さない)。外の物は読まない。
+// - サンプルが読めない・動かない時は、札の絵のまま(canvas を出さない)。外の物は読まない。
 const card = document.querySelector("[data-phys]");
 const canvas = card && card.querySelector(".phys-canvas");
 const img = card && card.querySelector(".phys-stage > img");
@@ -36,18 +36,18 @@ async function start() {
 
   const text = (k, v) => (card.dataset[k] || "").replace(/\{(\w+)\}/g, (_, n) => (v && n in v ? v[n] : ""));
 
-  // --- 見本を読む ---
+  // --- サンプルを読む ---
   const base = new URL(card.dataset.phys, location.href);
   const mod = await import(new URL("detphys_demo.js", base).href);
   const demo = await mod.loadDetPhysDemo(base);
   demo.reset();
-  // 見本のリングは、1 tick に MAX_STEP(1/64 回転)までしか回らない。入力の角度もそれより速く動かさない
+  // サンプルのリングは、1 tick に MAX_STEP(1/64 回転)までしか回らない。入力の角度もそれより速く動かさない
   // (リングが入力に遅れないので、リングの角度 = 入力の角度になる。遠い目標を近い向きへ回る時の逆回りも起きない)
   const MAX_STEP = demo.MAX_STEP || 1024;
   const MAX_TURN_PER_TICK = MAX_STEP / TURN * Math.PI * 2;
 
   // --- リングの形(世界の長さ m。上が +y)。最初の 1 回だけ読み、リングの向きに戻した形を持っておく ---
-  // demo.ring は呼ぶたびに配列を写すので、毎フレームは読まない。角度は、渡した整数から見本と同じ決まり
+  // demo.ring は呼ぶたびに配列を写すので、毎フレームは読まない。角度は、渡した整数からサンプルと同じ決まり
   // (近い向きへ、1 tick に MAX_STEP まで)で追い、1 秒ごとと最初からの時に demo.ring.angleQ で合わせる
   let ringPath = null, ringR = 1, ringQ = 0;
   function buildRing() {
@@ -156,11 +156,11 @@ async function start() {
     ctx.restore();
   }
 
-  // --- 入力(角度は rad。画面で時計回りが +)。tick ごとにリングの世界の角度を整数にして見本へ渡す ---
-  // cur: 見本に渡すリングの世界の角度 = 2 * cam + del(画面の上のリングは傾きの分 cam ＋ δ 回り、画面自体が現実で cam 回っている)
+  // --- 入力(角度は rad。画面で時計回りが +)。tick ごとにリングの世界の角度を整数にしてサンプルへ渡す ---
+  // cur: サンプルに渡すリングの世界の角度 = 2 * cam + del(画面の上のリングは傾きの分 cam ＋ δ 回り、画面自体が現実で cam 回っている)
   // del: 画面の上のリングの角度(ドラッグ・キーで足した分。δ)。delWant はその行き先
   // cam: カメラの角度(端末の傾き φ のうち、もうリングに渡し終えた分)。描く時は場面全体を cam だけ逆に回す
-  // 1 tick に回せるのは MAX_TURN_PER_TICK(見本の MAX_STEP)まで。del と cam の動きの合計をそこに収める。端末を速く回すと
+  // 1 tick に回せるのは MAX_TURN_PER_TICK(サンプルの MAX_STEP)まで。del と cam の動きの合計をそこに収める。端末を速く回すと
   // リングの世界の角度が遅れて追い、カメラも同じだけ遅れる(cam = cur - del なので、絵と物理がずれず、画面の上のリングも揺れない)
   let cur = 0, del = 0, delWant = 0, cam = 0;
   let drag = null;                 // { id, last }: ドラッグ中
@@ -174,7 +174,7 @@ async function start() {
     if (sum > MAX_TURN_PER_TICK) { const f = MAX_TURN_PER_TICK / sum; dd *= f; dc *= f; }
     del += dd; cam += dc; cur = 2 * cam + del;   // 画面の上のリング = 傾き φ + δ、画面は現実で φ 回っているので、世界では 2φ + δ
     if (easing && Math.abs(camWant - cam) < 0.01) easing = false;
-    // 見本の角度は上が +y の向き(反時計回りが +)。画面の時計回り = 見本の負の向き。整数は 65536 で割った余りで渡す
+    // サンプルの角度は上が +y の向き(反時計回りが +)。画面の時計回り = サンプルの負の向き。整数は 65536 で割った余りで渡す
     return wrapQ(Math.round(-cur / (Math.PI * 2) * TURN));
   }
 
@@ -231,7 +231,7 @@ async function start() {
     const s = text("state", { tick: demo.tick, hash: demo.hash });
     if (liveEl.textContent !== s) liveEl.textContent = s;
   }
-  // 決まった入力の確かめは、別のスレッド(Worker。phys-verify.js)で見本をもう 1 つ読んで回す(ページのスクロールや描くのを止めない)。
+  // 決まった入力の確かめは、別のスレッド(Worker。phys-verify.js)でサンプルをもう 1 つ読んで回す(ページのスクロールや描くのを止めない)。
   // Worker が使えない時は出さない
   function scheduleVerify() {
     setTimeout(() => {
@@ -253,7 +253,7 @@ async function start() {
   if (resetBtn) resetBtn.addEventListener("click", () => {
     demo.reset(); shapes = [];
     syncRing();
-    // 見本のリングは角度 0 に戻る。カメラ(傾き)はそのままにして、画面の上のリングの角度で合わせる(cur = 2 * cam + del = 0)
+    // サンプルのリングは角度 0 に戻る。カメラ(傾き)はそのままにして、画面の上のリングの角度で合わせる(cur = 2 * cam + del = 0)
     del = delWant = -2 * cam; cur = 0;
     dirty = true;
     interacted();
